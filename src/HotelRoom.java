@@ -47,6 +47,33 @@ public class HotelRoom {
         this.roomType = roomType;
     }
 
+    @Override
+    public String toString() {
+        return "Room #" + id + " | " + roomType + " | " + pricePerNight + " KZT per night | available: " + available;
+    }
+
+    public boolean book() {
+        if (!available) {
+            return false;
+        }
+        available = false;
+        return true;
+    }
+
+    public boolean release() {
+        if (available) {
+            return false;
+        }
+        available = true;
+        return true;
+    }
+
+    public void applyDiscount(double percent) {
+        if (percent <= 0 || percent >= 100) {
+            throw new IllegalArgumentException("Discount must be between 0 and 100");
+        }
+        pricePerNight = pricePerNight - pricePerNight * percent / 100;
+    }
 
 
 }
