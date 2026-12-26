@@ -7,10 +7,10 @@ public class HotelRoom {
     private boolean available;
 
     public HotelRoom(String roomType, double pricePerNight) {
-        this.id = nextId++;
-        this.roomType = roomType;
-        this.pricePerNight = pricePerNight;
+        setRoomType(roomType);
+        setPricePerNight(pricePerNight);
         this.available = true;
+        this.id = nextId++;
     }
 
     public HotelRoom(String roomType) {
@@ -32,4 +32,21 @@ public class HotelRoom {
     public boolean isAvailable() {
         return available;
     }
+
+    public void setPricePerNight(double pricePerNight) {
+        if (pricePerNight <= 0) {
+            throw new IllegalArgumentException("Price must be positive");
+        }
+        this.pricePerNight = pricePerNight;
+    }
+
+    public void setRoomType(String roomType) {
+        if (roomType == null || roomType.isBlank()) {
+            throw new IllegalArgumentException("Room type must not be empty");
+        }
+        this.roomType = roomType;
+    }
+
+
+
 }
