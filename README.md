@@ -1,4 +1,4 @@
-    # Hotel Room task made by Alibek Bolat (Group: IT-2609)
+# Hotel Room task made by Alibek Bolat (Group: IT-2609)
 
 A small Java program for managing rooms in a hotel.
 
